@@ -140,3 +140,25 @@ Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um 
 O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
 
 Bons estudos, e vem com a gente. 🚀
+
+## GuardAI — extensão de segurança de aplicações
+
+O GuardAI especializa o DIO Agent para orientar revisões defensivas de código e configuração. A melhoria escolhida é um relatório padronizado que registra escopo, evidência, impacto, probabilidade, severidade, correção e validação. Isso permite comparar achados e identificar quais conclusões ainda dependem de contexto ou testes.
+
+| Arquivo | Papel |
+|---|---|
+| [SKILL.md](skills/vulnerability-analysis/SKILL.md) | Roteiro de revisão, classificação de risco e validação |
+| [Guia da habilidade](skills/vulnerability-analysis/README.md) | Exemplos de uso e cenários para verificar a especialização |
+| [Fundamentos de segurança](agent/knowledge/security-basics.md) | Conceitos de risco, confidencialidade, integridade e disponibilidade |
+| [Persona](agent/persona.md) e [registro de habilidades](AGENTS.md) | Comportamento de mentoria e encaminhamento para a habilidade |
+| [Consulta SQLite](examples/app.py) e [testes](examples/test_app.py) | Demonstração local com dados fictícios e consulta parametrizada |
+
+### Executar no Hermes
+
+Siga a [documentação oficial do Hermes](https://hermes-agent.nousresearch.com/docs) para instalar o programa e configurar um provedor. Clone este fork, entre na pasta `guardai-dio` e execute `hermes` na raiz que contém `AGENTS.md`.
+
+Experimento sugerido: peça ao agente que revise `examples/app.py` e explique como a consulta passa o nome como parâmetro. Em outra conversa, diga apenas que há um servidor Ubuntu de laboratório exposto à internet. Antes de propor mudanças, o GuardAI deve pedir a finalidade do servidor e quais serviços deveriam estar acessíveis.
+
+### Evidência e limites da validação
+
+Execute `python -m unittest discover -s examples -v` com Python 3.10 ou superior. Os três testes de SQLite passaram: nome exato, nome com apóstrofo e nome sem correspondência. A [saída dos testes](examples/validacao.txt) foi registrada durante a preparação do projeto. A execução interativa no Hermes está pendente. Os testes verificam o comportamento da consulta parametrizada com o conjunto de dados do exemplo.
